@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laboratório de Saberes: Investigação e Ciência</title>
+    <style>
+        :root {
+            --primary: #2d3436;
+            --secondary: #0984e3;
+            --accent: #636e72;
+            --bg: #f5f6fa;
+        }
+        body {
+            font-family: 'Helvetica', Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--primary);
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            padding: 20px;
+        }
+        .container {
+            max-width: 650px;
+            width: 100%;
+            background: white;
+            padding: 40px;
+            border-radius: 4px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .step { display: none; }
+        .step.active { display: block; }
+        h1 { font-size: 1.5rem; color: var(--primary); border-bottom: 2px solid var(--secondary); padding-bottom: 10px; }
+        p { font-size: 1rem; line-height: 1.6; color: #444; }
+        .btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            margin-top: 20px;
+        }
+        .option {
+            display: block;
+            background: #fdfdfd;
+            border: 1px solid #dfe6e9;
+            padding: 15px;
+            margin: 10px 0;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .option:hover { border-color: var(--secondary); background: #f1f9ff; }
+        .footer {
+            margin-top: 40px;
+            font-size: 0.8rem;
+            color: var(--accent);
+            border-top: 1px solid #eee;
+            padding-top: 20px;
+        }
+        .highlight { color: var(--secondary); font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div id="game">
+        <!-- ETAPA 1 -->
+        <div id="s1" class="step active">
+            <h1>🔬 O Encontro de Dois Mundos</h1>
+            <p>Como sabemos se uma técnica funciona de verdade? Existem duas formas que se encontram:</p>
+            <p>1. A <strong>Observação Prática</strong> (feita há milênios por ancestrais).<br>
+            2. O <strong>Rigor Científico</strong> (testes modernos em laboratório).</p>
+            <button class="btn" onclick="go(2)">Iniciar Análise</button>
+        </div>
+
+        <!-- ETAPA 2 -->
+        <div id="s2" class="step">
+            <h1>⚒️ Metalurgia e Química</h1>
+            <p>Ferreiros africanos sabiam exatamente quais rochas usar para criar ferro resistente. Eles não tinham microscópios, mas tinham <span class="highlight">resultados práticos</span>.</p>
+            <p>Para a ciência moderna, essa técnica só é "validada" quando analisamos as moléculas do ferro. O que a ciência moderna faz?</p>
+            <div class="option" onclick="go(3)">Ela prova "por que" a técnica ancestral funcionava.</div>
+            <div class="option" onclick="alert('Incorreto. A ciência não ignora, ela analisa e explica.')">Ela diz que o ferro foi feito por mágica.</div>
+        </div>
+
+        <!-- ETAPA 3 -->
+        <div id="s3" class="step">
+            <h1>🌿 Das Plantas ao Comprimido</h1>
+            <p>Povos indígenas usam a casca de certas árvores para baixar a febre. A ciência moderna pegou essa prática e a levou para o laboratório.</p>
+            <p>Lá, os cientistas isolaram o <strong>princípio ativo</strong> (a substância que cura). Qual o papel do método científico aqui?</p>
+            <div class="option" onclick="go(4)">Substituir a planta por algo pior.</div>
+            <div class="option" onclick="go(4)">Garantir que a dose seja segura e testada rigorosamente.</div>
+        </div>
+
+        <!-- ETAPA 4 -->
+        <div id="s4" class="step">
+            <h1>📐 Engenharia de Solo</h1>
+            <p>A "Terra Preta" indígena é super fértil. Cientistas hoje estudam sua composição para tentar repetir o processo em larga escala.</p>
+            <p>Nesse caso, a ciência tradicional deu a <strong>pista</strong> e a ciência moderna busca a <strong>fórmula exata</strong>.</p>
+            <button class="btn" onclick="go(5)">Avançar para Medicina</button>
+        </div>
+
+        <!-- ETAPA 5 -->
+        <div id="s5" class="step">
+            <h1>📰 Notícia: Reconhecimento em 2026</h1>
+            <p>O Ministério da Saúde (MS) reconheceu especialistas de medicinas indígenas. Esse reconhecimento não é apenas cultural; ele se baseia em <span class="highlight">evidências de resultados</span>.</p>
+            <p>Isso significa que a medicina tradicional passou pelo crivo de qual avaliação?</p>
+            <div class="option" onclick="go(6)">Avaliação de segurança e eficácia do Ministério.</div>
+            <div class="option" onclick="go(6)">Avaliação apenas de beleza das plantas.</div>
+        </div>
+
+        <!-- ETAPA 6 -->
+        <div id="s6" class="step">
+            <h1>🔍 O Filtro do Método</h1>
+            <p>Toda prática tradicional, para ser usada em hospitais públicos, precisa mostrar dados. O método científico funciona como um <strong>filtro de segurança</strong>.</p>
+            <p>O que acontece quando uma prática ancestral passa por esse filtro?</p>
+            <div class="option" onclick="go(7)">Ela se torna um conhecimento comprovado cientificamente.</div>
+            <div class="option" onclick="go(7)">Ela deixa de ser importante.</div>
+        </div>
+
+        <!-- ETAPA 7 -->
+        <div id="s7" class="step">
+            <h1>🤝 Cooperação Técnica</h1>
+            <p>O MS (2026) afirma que valorizar o saber indígena ajuda a ciência a descobrir novos tratamentos. É uma troca de informações.</p>
+            <p>Quem ganha com a união entre a tradição e o laboratório?</p>
+            <div class="option" onclick="go(8)">Toda a sociedade, com remédios mais eficientes.</div>
+            <div class="option" onclick="go(8)">Ninguém ganha.</div>
+        </div>
+
+        <!-- ETAPA 8 -->
+        <div id="s8" class="step">
+            <h1>⚠️ O Risco da Falta de Rigor</h1>
+            <p>Se usarmos qualquer planta sem o teste científico, corremos o risco de intoxicação. Por isso, a ciência moderna é o <span class="highlight">nosso escudo</span>.</p>
+            <p>O saber ancestral é a base, mas o método científico é a:</p>
+            <div class="option" onclick="go(9)">Confirmação final.</div>
+            <div class="option" onclick="go(9)">Uma ideia sem importância.</div>
+        </div>
+
+        <!-- ETAPA 9 -->
+        <div id="s9" class="step">
+            <h1>📊 Conclusão da Pesquisa</h1>
+            <p>Ao analisar a metalurgia africana e a botânica indígena, aprendemos que esses povos eram observadores rigorosos.</p>
+            <p>O método científico moderno é a ferramenta que hoje usamos para <span class="highlight">medir e padronizar</span> o que eles descobriram na prática.</p>
+            <button class="btn" onclick="go(10)">Finalizar Relatório</button>
+        </div>
+
+        <!-- ETAPA 10 -->
+        <div id="s10" class="step">
+            <h1>🏆 Certificado de Investigação</h1>
+            <p>Você compreendeu que a tecnologia ancestral e a ciência moderna trabalham juntas. Uma fornece a experiência e a outra fornece a prova técnica.</p>
+            <p>O reconhecimento oficial de 2026 é a união da tradição com a <span class="highlight">evidência científica</span>.</p>
+            <button class="btn" onclick="location.reload()">Reiniciar Análise</button>
+        </div>
+    </div>
+
+    <div class="footer">
+        <strong>Fontes Oficiais:</strong><br>
+        1. Ministério da Saúde (2026): <em>Reconhecimento técnico de medicinas indígenas</em>.<br>
+        2. BNCC (EF06ERERMESQ01) e o papel da metalurgia/agricultura.<br><br>
+        Desenvolvedora: <strong>Verônica Silveira</strong> - dacostaveronica19@gmail.com
+    </div>
+</div>
+
+<script>
+    function go(step) {
+        document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+        document.getElementById('s' + step).classList.add('active');
+    }
+</script>
+
+</body>
+</html>
